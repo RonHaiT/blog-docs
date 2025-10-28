@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+    <div class="post-context">
+        <div class="tag-category">
+            <div class="tag-title">文章标签</div>
+            <div class="tag-total">目前共计  {{ tags_count }}  个标签</div>
+            <div class="tag-list">
+                {% for tag in tag_list %}
+                    <div class="tag-item" style="font-size: {{ tag.font_size }}px;">
+                        <a href="{{ tag.url }}" class="tag-link">
+                            {{ tag.name }}
+                        </a>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

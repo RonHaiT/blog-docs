@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}旅行{% endblock %}
+{% block content %}
+    <div class="main-content">
+        <div class="travel-title">旅行视频日志</div>
+        {% for travel in travel_list %}
+            <a href="{% url 'travel_detail' travel.id %} ">
+                <div class="travel"
+                     style=" justify-content: {% if travel_list|length < 3 %}center{% else %}space-between{% endif %};">
+                    <div class="travel-item">
+                        <div class="image">
+                            <img src="{{ travel.travel_photo.url }}" alt="" class="img">
+                        </div>
+                        <div class="travel-item-title">
+                            {{ travel.title }}
+                        </div>
+                    </div>
+                </div>
+            </a>
+        {% endfor %}
+        <ul class="pager">
+            {% load pagination_tags %}
+            <!-- 渲染分页 -->
+            {% render_pagination pagination %}
+        </ul>
+    </div>
+{% endblock %}

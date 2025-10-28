@@ -1,0 +1,89 @@
+@import "variable.scss";
+
+.footer {
+  width: 100%;
+  background-color: $header-bg;
+  font-size: 0.8rem;
+  color: #fff;
+  padding: 2rem;
+  box-sizing: border-box;
+
+  .footer-content {
+    max-width: $mainWidth;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-sizing: border-box;
+
+    .icons {
+      box-sizing: border-box;
+      height: 100%;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      column-gap: 10px;
+      margin-left: 50px;
+
+      a {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        box-sizing: border-box;
+        display: inline-block;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        img {
+          width: 16px;
+          height: 16px;
+        }
+      }
+
+      a:hover {
+        color: $link-color;
+        box-sizing: border-box;
+      }
+    }
+  }
+
+  .icp {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+
+    a:hover {
+      color: $link-color;
+      box-sizing: border-box;
+    }
+  }
+
+  .update-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #ddd;
+  }
+}
+
+@media (max-width: 830px) {
+  .footer {
+    width: 100%;
+
+    .footer-content {
+      box-sizing: border-box;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+
+      .icons {
+        display: none;
+      }
+    }
+  }
+}

@@ -1,0 +1,47 @@
+// Color Palette
+$primary-bg-color: #FFFDE7; // 主背景色 - 浅黄色
+$content-bg-color: #F9F9F9; // 内容区域背景 - 浅灰色
+$border-color: #DADADA; // 边框和分隔线 - 浅灰色
+
+// Font Colors
+$text-color: #555555; // 正文文字 - 深灰色
+$heading-color: #2F4F2F; // 标题文字 - 深绿色
+$link-color: #4CAF50; // 链接颜色 - 中绿色
+$link-hover-color: #388E3C; // 链接悬停颜色 - 深绿色
+
+// Button Colors
+$primary-button-bg: #66BB6A; // 主要按钮 - 中绿色
+$primary-button-text: #FFFFFF; // 主要按钮文字 - 白色
+$secondary-button-bg: #A5D6A7; // 次要按钮 - 浅绿色
+$secondary-button-text: #4D4D4D; // 次要按钮文字 - 深灰色
+$gray-text: #636363;
+
+// Special Messages
+$warning-bg: #FFF3CD; // 警告提示背景 - 浅黄色
+$warning-text: #856404; // 警告提示文字 - 深棕色
+$info-bg: #D1ECF1; // 信息提示背景 - 浅蓝色
+$info-text: #0C5460; // 信息提示文字 - 深蓝色
+$highlight-bg: #E8F5E9; // 高亮背景 - 浅绿色
+$highlight-text: #2F4F2F; // 高亮文字 - 深绿色
+
+// Header & Footer
+$header-bg: #2E7D32; // 头部背景 - 深绿色
+$footer-bg: #8B8000; // 页脚背景 - 深黄色
+$header-footer-text: #FFFFFF; // 页脚和头部文字 - 白色
+
+
+$mainWidth: 1260px;
+html {
+  font-size: 16px;
+}
+
+// Example Usage
+body {
+  background-color: $primary-bg-color;
+  color: $text-color;
+}
+
+hr {
+  border: none; /* 去除默认边框 */
+  border-top: 1px solid $border-color; /* 设置上边框的颜色和厚度 */
+}

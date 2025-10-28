@@ -1,0 +1,6 @@
+# hexo robots.txt
+User-agent: *
+Allow: /
+
+Sitemap: https://pythl.com/sitemap.xml
+Sitemap: https://pythl.com/baidusitemap.xml

@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}页面迷失在外太空了{% endblock %}
+
+{% block content %}
+    <div class="error-content">
+        <div class="error">
+            <img src="{% static 'images/404.jpg' %}" alt="" class="img">
+        </div>
+        <div class="back-home">
+            <a href="/">返回首页</a>
+        </div>
+    </div>
+{% endblock %}

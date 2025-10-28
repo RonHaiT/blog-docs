@@ -1,0 +1,244 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <link rel="stylesheet" href="{% static 'css/base/boxicons.css' %}"/>
+    <link rel="stylesheet" href="{% static 'css/base/normalize.css' %}"/>
+    <link rel="stylesheet" href="{% static 'css/iconfont/iconfont.css' %}"/>
+    <link rel="stylesheet" href="{% static 'css/base/transformations.css' %}"/>
+    <link rel="stylesheet" href="{% static 'css/base/stata-dark.css' %}">
+    <link rel="stylesheet" href="{% static 'css/scss/style.css' %}"/>
+    <link rel="icon" type="image/png" sizes="16x16" href="{% static 'images/favicon.png' %}"/>
+    <title>{% block title %}{% endblock %}</title>
+</head>
+<body>
+
+
+<header class="navbar">
+    <div class="navbar-container">
+        <div class="logo">
+            <a href="/">
+                <img src="{% static 'images/logo-title.png' %}" alt="" srcset=""/>
+            </a>
+        </div>
+        <div class="nav-list">
+            <ul>
+                <li class="{% if request.path == '/' %}li-active{% endif %}">
+                    <a href="/">HOME <span>|</span> 首页</a>
+                </li>
+                <li class="{% if request.path == '/post_list.html' %}li-active{% endif %}">
+                    <a href="{% url 'post_list' %}">BLOG <span>|</span> 博客</a>
+                </li>
+                {#                <li class="{% if request.path == '/travel/home.html' %}li-active{% endif %}">#}
+                {#                    <a href="{% url 'travel_list' %}">TRAVEL <span>|</span> 旅行</a>#}
+                {#                </li>#}
+                {#                 <li>#}
+                {#                    <a href="/food">FOOD <span>|</span> 美食</a>#}
+                {#                </li>#}
+                <li>
+                    <a href="https://doc.ronhai.com/" target="_blank">
+                        DOC<span>|</span>文档
+                    </a>
+                </li>
+                <li class="{% if request.path == '/about.html' %}li-active{% endif %}"><a
+                        href="{% url 'about' %}">ABOUT<span>|</span>关于</a></li>
+            </ul>
+            <div class="icons">
+                <a href="https://github.com/ronhait" target="_blank">
+                    <span class="iconfont icon-github"></span>
+                </a>
+                <a href="https://juejin.cn/user/3544481221318951" target="_blank">
+                    <span class="iconfont icon-juejin"></span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="menu" id="menu">
+        <div class="menu-container">
+            <div class="menu-btn" id="menuBtn">
+                <div class="menu-line"></div>
+                <div class="menu-line"></div>
+                <div class="menu-line"></div>
+            </div>
+        </div>
+        <ul class="nav-links">
+            <li class="nav-item {% if request.path == '/' %}nav-active{% endif %}">
+                <a href="/">Home<span>|</span>首页</a>
+            </li>
+            <li class="nav-item  {% if request.path == '/post_list.html' %}nav-active{% endif %}">
+                <a href="{% url 'post_list' %}">Blog<span>|</span>博客</a>
+            </li>
+            {#            <li class="nav-item {% if request.path == '/travel/home.html' %}nav-active{% endif %}">#}
+            {#                <a href="{% url 'travel_list' %}">Travel<span>|</span>旅行</a>#}
+            {#            </li>#}
+            {#               </li>#}
+            {#               <li class="nav-item">#}
+            {#                <a href="blog.html">Parenting<span>|</span>亲子</a>#}
+            {#            </li>#}
+            {#               </li>#}
+            {#               <li class="nav-item">#}
+            {#                <a href="blog.html">Food<span>|</span>美食</a>#}
+            {#            </li>#}
+            <li class="nav-item">
+                <a href="https://doc.ronhai.com/" target="_blank">
+                    <span>Doc<span>|</span>文档</span>
+                </a>
+            </li>
+            <li class="nav-item {% if request.path == '/about.html' %}nav-active{% endif %}">
+                <a href="{% url 'about' %}">
+                    <span>About<span>|</span>关于</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+</header>
+{% block home %}{% endblock %}
+<div class="main" id="main">
+    <div class="content">
+        {% block content %}{% endblock %}
+        {% if request.path|slice:":5" == '/post' %}
+            {% block aside %}
+                <aside class="aside">
+                    <div class="about_me">
+                        {% if user.photo.url %}
+                            <img src="{{ user.photo.url }}" class="avatar">
+                        {% else %}
+                            <img src="{% static 'images/rh.jpg' %}" class="avatar">
+                        {% endif %}
+                        <div class="name">{{ user.name }}</div>
+                        <div class="introduce">{{ user.name }} | {{ user.introduce }}</div>
+                        <div class="total">
+                            <div class="total-item">
+                                <div class="total-num">
+                                    <a href="{% url 'post_list' %}">{{ about_content.article_count }}</a>
+                                </div>
+                                <div class="total-name">日志</div>
+                            </div>
+                            <div class="total-item">
+                                <div class="total-num">
+                                    <a href="{% url 'category_list' %}">{{ about_content.category_count }}</a>
+                                </div>
+                                <div class="total-name">分类</div>
+                            </div>
+                            <div class="total-item">
+                                <div class="total-num">
+                                    <a href="{% url 'tag_list' %}">{{ about_content.tag_count }}</a>
+                                </div>
+                                <div class="total-name">标签</div>
+                            </div>
+                        </div>
+                    </div>
+                    {#                    <div class="aside-box">#}
+                    {#                        <div class="aside-title">站长推荐</div>#}
+                    {##}
+                    {#                    </div>#}
+                    <div class="aside-box">
+                        <div class="aside-title">
+                            <span>文章分类</span>
+                            <a href="{% url 'category_list' %}">More</a>
+                        </div>
+
+                        <div class="category">
+                            {% for category in about_content.categories %}
+                                <div class="category-item">
+                                    <a href="{% url 'category_detail' category.name %}">{{ category.name }}</a>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="aside-box">
+                        <div class="aside-title">
+                            <span>文章标签</span>
+                            <a href="{% url 'tag_list' %}">More</a>
+                        </div>
+                        <div class="tag">
+                            {% for tag in about_content.tags %}
+                                <div class="tag-item" style="background-color: {{ tag.background_color }}">
+                                    <a href="{% url 'tag_detail' tag.name %}">{{ tag.name }}</a>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="aside-box">
+                        <div class="aside-title">友情链接</div>
+                        <div class="friend">
+                            {% for friend in about_content.friends %}
+                                <div class="friend-item">
+                                    {% if friend.logo %}
+                                        <img src="{{ friend.logo.url }}" class="logo"/>
+                                    {% endif %}
+                                    <a href="{{ friend.link }}" target="_blank">{{ friend.name }}</a>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </aside>
+            {% endblock %}
+        {% endif %}
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer-content">
+        <div>Copyright © 2019-2024 RonHai, All rights reserved</div>
+        <div class="icons">
+            <a
+                    href="https://www.douyin.com/user/MS4wLjABAAAAsG4UBZywbSVbcX48mi3HkknAkUdw6wjruGdgToYvMoRGF0Hft4wCRjFWnADBQROi"
+                    target="_blank"
+            >
+                <span class="iconfont icon-douyin"></span>
+            </a>
+            <a
+                    href="https://www.ixigua.com/home/710737512380291"
+                    target="_blank"
+            >
+                <span class="iconfont icon-xigua"></span>
+            </a>
+            <a
+                    href="https://www.xiaohongshu.com/user/profile/653d021b000000000301cef0"
+                    target="_blank"
+            >
+                <span class="iconfont icon-xiaohongshu"></span>
+            </a>
+            <a href="https://space.bilibili.com/30043682" target="_blank">
+                <span class="iconfont icon-bilibili"></span>
+            </a>
+            <a href="https://www.youtube.com/@IMRonHai" target="_blank">
+                <span class="iconfont icon-youtube-fill"></span>
+            </a>
+        </div>
+    </div>
+    <div class="icp">
+        <div class="copyright">
+            <a href="https://beian.miit.gov.cn" target="_blank">蜀ICP备20013430号</a>
+            <a href="https://beian.mps.gov.cn/#/query/webSearch?code=50009802002049" target="_blank"
+               style="display: flex;justify-content: center;align-items: center;column-gap:3px">
+                <img src="{% static 'images/ga.png' %}" style="width: 16px;height:16px;">
+                <span>渝公网安备50009802002049号</span>
+            </a>
+        </div>
+    </div>
+    <div class="update-container">
+        <a href="{% url 'update_log' %}">站点日志</a>
+    </div>
+</footer>
+<div class="scroll-container">
+    <div id="scrollToTopBtn" class="scroll-to-top-btn">
+        <div class='bx bx-up-arrow-alt' style="font-size: 16px"></div>
+        <div id="scrollPercentage" class="scroll-percentage" style="font-size: 12px">0%</div>
+    </div>
+</div>
+<script src="{% static 'js/menu.js' %}"></script>
+<script src="{% static 'js/rh.js' %}"></script>
+<script src="{% static 'js/tex-mml-chtml.js' %}"></script>
+<script src="{% static 'js/gsap.min.js' %}"></script>
+<script src="{% static 'js/ScrollTrigger.min.js' %}"></script>
+<script src="{% static "js/top.js" %}"></script>
+{% block js %}{% endblock %}
+</body>
+</html>

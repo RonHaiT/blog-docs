@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}关于作者{% endblock %}
+{% block content %}
+    <div class="main-content">
+        <div class="intro-container">
+            <div class="profile">
+                {#                <img src="your-images.jpg" alt="Your Name" class="profile-images">#}
+                <h1 class="name">我是隆海</h1>
+                <p class="description">
+                    我是一个前端开发者，擅长使用 Vue.js 和 Python，热衷于学习新技术并创造有趣的项目。
+                </p>
+                <h2 class="name">人生四好</h2>
+                <p class="description">
+                    喜欢研究技术,喜欢美食,喜欢大自然,喜欢汽车<br>
+                    技术可以解决遇到的问题<br>
+                    车能带人旅行,探索大自然<br>
+                    美食可以让人身体好,精神好,有动力<br>
+                </p>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% block js %}
+    <script>
+        window.onload = function () {
+            // 使用 GSAP 动画
+            gsap.to(".profile-image", {
+                opacity: 1,
+                duration: 1,
+                scale: 1.2,  // 图片放大效果
+                ease: "power4.out"
+            });
+
+            gsap.to(".name", {
+                opacity: 1,
+                duration: 1,
+                y: 20,  // 轻微从下方移动到正常位置
+                ease: "power4.out",
+                delay: 0.5  // 延迟 0.5 秒后开始动画
+            });
+
+            gsap.to(".description", {
+                opacity: 1,
+                duration: 1,
+                y: 20,
+                ease: "power4.out",
+                delay: 1  // 延迟 1 秒后开始动画
+            });
+            gsap.to(".description", {
+                opacity: 1,
+                duration: 1,
+                y: 20,
+                ease: "power4.out",
+                delay: 1  // 延迟 1 秒后开始动画
+            });
+        };
+    </script>
+{% endblock %}

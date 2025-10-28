@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}更新日志{% endblock %}
+
+{% block content %}
+    <div class="post-context">
+        <div class="update-content">
+            <div class="update-box">
+
+
+                <div class="update-title">站点日志</div>
+                {% for year, logs in grouped_logs.items %}
+                    <div class="update-year">{{ year }}</div>
+                    {% for log in logs %}
+                        <div class="update-item">
+                            <h2>{{ log.date|date:"m-d" }}</h2>
+                            <div>{{ log.content|safe }}</div> <!-- 使用 safe 渲染 HTML -->
+                        </div>
+                    {% endfor %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+{% endblock %}

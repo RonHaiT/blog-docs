@@ -1,0 +1,88 @@
+#carousel {
+  position: relative;
+  width: 750px;
+  height: 500px; /* 设置轮播组件的初始高度 */
+  overflow: hidden;
+  img {
+    width: 750px;
+    height: 500px;
+    object-fit: cover; /* 图片等比缩放填充 */
+    transition: opacity 0.6s ease; /* 图片切换动画 */
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+
+  .carousel-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    z-index: 1;
+  }
+
+  .prev-btn {
+    left: 10px;
+  }
+
+  .next-btn {
+    right: 10px;
+  }
+
+  .dots {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    z-index: 999;
+  }
+
+  .dot {
+    width: 10px;
+    height: 10px;
+    margin: 0 5px;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.5) !important;
+    cursor: pointer;
+  }
+
+  .dot.active {
+    background-color: #fff !important;
+
+  }
+
+  .carousel-desc {
+    width: 750px;
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 60px;
+    line-height: 26px;
+    background-color: rgba(0, 0, 0, 0.3);
+    box-sizing: border-box;
+    padding: 0 30px;
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    box-sizing: border-box;
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+
+    .desc-txt {
+      width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+  }
+}
+

@@ -1,0 +1,11 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}服务器错误{% endblock %}
+{% block content %}
+    <div class="error-content">
+        <div class="error">
+            <img src="{% static 'images/404.jpg' %}" alt="" class="img">
+        </div>
+        <div class="back-home"><a href="/">返回首页</a></div>
+    </div>
+{% endblock %}

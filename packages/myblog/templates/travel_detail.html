@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}旅行{% endblock %}
+{% block content %}
+    <div class="main-content">
+        <div class="travel-detail">
+            <div class="travel-title">{{ travel_detail.title }}</div>
+            <div class="travel-desc">{{ travel_detail.desc }}</div>
+            <div class="travel-time">
+                <span class="travel-info-item">
+                        <i class='bx bx-calendar'></i>
+                            <span class="des">发表于:</span>
+                    <span>
+                    {{ travel_detail.created|date:"Y-m-d" }}
+                </span>
+                 </span>
+                <span class="travel-info-item">
+                       <i class='bx bx-book-reader'></i><span class="des">发布平台:</span>
+                    <span>BiliBili</span>
+                     </span>
+
+
+            </div>
+            <div class="iframe">
+                <!--  sandbox="allow-top-navigation allow-same-origin allow-forms allow-scripts" 禁止弹出网页 -->
+                <iframe
+                        src="{{ travel_detail.url }}"
+                        scrolling="no"
+                        border="0"
+                        frameborder="no"
+                        framespacing="0"
+                        allowfullscreen="true"
+                >
+                </iframe>
+            </div>
+
+
+        </div>
+    </div>
+{% endblock %}

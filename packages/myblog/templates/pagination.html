@@ -1,0 +1,42 @@
+{% load static %}
+<link rel="stylesheet" href="{% static 'templatetags_global/css/pagination.css' %}">
+<ul class="pagination">
+    <!-- 上一页 -->
+    {% if not pagination.is_first_page %}
+        <li>
+            <a href="{{ pagination.previous_url|default:'#' }}">
+                <i class='bx bx-chevron-left'></i>
+            </a>
+        </li>
+    {% endif %}
+    <!-- 中间页码 -->
+    {% for page in pagination.page_urls %}
+        {% if page.is_ellipsis %}
+            <li class="disabled"><a>...</a></li>
+        {% else %}
+            <li class="{% if page.num == pagination.current_page %}active{% endif %}">
+                <a href="{{ page.url }}">{{ page.num }}</a>
+            </li>
+        {% endif %}
+    {% endfor %}
+
+    <!-- 下一页 -->
+    {% if not pagination.is_last_page %}
+        <li>
+            <a href="{{ pagination.next_url|default:'#' }}">
+                <i class='bx bx-chevron-right'></i>
+            </a>
+        </li>
+    {% endif %}
+</ul>
+<!-- 输入页码跳转 -->
+<div class="pager-skip">
+    {% if pagination.enable_jump_to_page %}
+        <form method="get" class="jump-to-page-form" action="">
+            <label for="page-input">页码:</label>
+            <input type="number" name="{{ pagination.page_param }}" id="page-input" min="1"
+                   max="{{ pagination.total_pages }}" value="{{ pagination.current_page }}" required>
+            <button type="submit">跳转</button>
+        </form>
+    {% endif %}
+</div>

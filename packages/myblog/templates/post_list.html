@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}博文列表{% endblock %}
+{% block content %}
+    <div class="post-context">
+        <div>
+            {% for post in post_list %}
+                <div class="article-box">
+                    <div class="article-title">
+                        <div class="square"
+                             style="background-color: {{ post.category.background_color|default:'#4CAF50' }}">
+                            <span>{{ post.category.name }}</span>
+                            <span class="triangle"
+                                  style="border-left:6px solid {{ post.category.background_color|default:'#4CAF50' }}"></span>
+                        </div>
+                        <a href="{% url 'post_detail' post.id %}">{{ post }}</a>
+                    </div>
+                    <div class="article-main">
+                        <div class="content-url">
+                            {% if post.article_photo %}
+                                <img src="{{ post.article_photo.url }}" alt="" class="article-img">
+                            {% else %}
+                                <img src="{% static 'images/bannar.png' %}" alt="" class="article-img">
+                            {% endif %}
+                        </div>
+                        <div class="article-content">
+                            {{ post.description }}
+                        </div>
+
+                    </div>
+
+                    <div class="article-info">
+                     <span class="article-info-item">
+                          <i class='bx bx-user'></i><span class="des">作者:</span>{{ post.author.name }}
+                     </span>
+                        <span class="article-info-item article-info-date">
+                        <i class='bx bx-calendar'></i><span class="des">发表于:</span>{{ post.created|date:"Y-m-d" }}
+                     </span>
+                        <span class="article-info-item">
+                       <i class='bx bx-book-reader'></i><span class="des">阅读次数:</span>{{ post.reading }}
+                     </span>
+                        <span class="article-info-item">
+                       <i class='bx bx-book-content'></i><span class="des">字数:</span>{{ post.word_count }}
+                     </span>
+                        <span class="article-info-item">
+                       <i class='bx bx-time'></i><span class="des">阅读时间:</span>{{ post.reading_time }}
+                     </span>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+   
+        <ul class="pager">
+            {% load pagination_tags %}
+            <!-- 渲染分页 -->
+            {% render_pagination pagination %}
+        </ul>
+    </div>
+{% endblock %}
+
+

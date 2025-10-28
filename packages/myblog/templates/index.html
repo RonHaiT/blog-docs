@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}我是隆海{% endblock %}
+{% block home %}
+    <main class="main">
+        <div class="main-home">
+            <div class="populated">
+                <div class="welcome">
+                    <div>欢迎来到,</div>
+                    <div>隆海个人站点!</div>
+                </div>
+                <div class="divider">
+                    <span class="divider-separator"> </span>
+                </div>
+                <a class="button-link" href="{% url 'post_list' %}">
+                    <i class="bx bxs-chevron-right" style="font-size: 18px"></i>
+                    <span>Blog 博客</span>
+                </a>
+                <div class="widget-container">
+                    乐以忘忧,平安是福!<br>
+                    旅行和摩托车相关的视频点击下方连接
+                </div>
+                <div class="widget-button">
+                    <a href="https://space.bilibili.com/30043682" target="_blank">
+                        <i class="iconfont icon-bilibili" style="font-size: 18px"></i>
+                        <span>BiliBili</span>
+                    </a>
+                    <a href="https://www.ixigua.com/home/710737512380291?list_entrance=userdetail" target="_blank">
+                        <span class="iconfont icon-xigua" style="font-size: 14px"></span><span>西瓜视频</span>
+                    </a>
+                </div>
+            </div>
+            <div class="swiper">
+                <div id="carousel">
+                    {% for banner in banners %}
+                        {% if banner.url %}
+                            <a href="{{ banner.url }}" target="_blank">
+                                <img src="{{ banner.image.url }}" alt="{{ banner.title }}"/>
+                            </a>
+                        {% else %}
+                            <a>
+                                <img src="{{ banner.image.url }}" alt="{{ banner.title }}"/>
+                            </a>
+                        {% endif %}
+                    {% endfor %}
+
+                    {% if show_buttons %}
+                        <div class="carousel-btn prev-btn" onclick="prevSlide()">
+                            &#10094;
+                        </div>
+                        <div class="carousel-btn next-btn" onclick="nextSlide()">
+                            &#10095;
+                        </div>
+                    {% endif %}
+                    <div class="dots">
+                        {% for banner in banners %}
+                            <div class="dot" onclick="gotoSlide({{ forloop.counter0 }})"></div>
+                        {% endfor %}
+                    </div>
+                    {% for banner in banners %}
+                        <div class="carousel-desc">
+                            <div class="desc-txt">{{ banner.description }}</div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        {% if travel_list %}
+            {% for travel in travel_list %}
+                <div class="travel"
+                     style=" justify-content: {% if travel_list|length < 3 %}center{% else %}space-between{% endif %};">
+                    <a href="{% url 'travel_detail' travel.id %} ">
+                        <div class="travel-item">
+                            <div class="image">
+                                <img src="{{ travel.travel_photo.url }}" alt="" class="img">
+                            </div>
+                            <div class="travel-item-title">
+                                {{ travel.title }}
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="empty"></div>
+        {% endif %}
+    </main>
+{% endblock %}
+{% block js %}
+    <script>
+        let currentIndex = 0;  // 当前显示的轮播图索引
+        const images = document.querySelectorAll('#carousel img');
+        const descs = document.querySelectorAll('.carousel-desc');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = images.length;
+
+        // 更新轮播图的位置，设置对应图片显示，其他图片隐藏
+        function updateCarousel() {
+            // 设置所有图片透明
+            images.forEach((img, index) => {
+                img.style.opacity = index === currentIndex ? '1' : '0';
+            });
+            // 设置所有描述透明
+            descs.forEach((desc, index) => {
+                desc.style.opacity = index === currentIndex ? '1' : '0';
+            });
+
+            // 更新导航点的样式
+            dots.forEach((dot, index) => {
+                if (index === currentIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+        }
+
+        // 下一张
+        function nextSlide() {
+            currentIndex = (currentIndex + 1) % totalSlides;
+            updateCarousel();
+        }
+
+        // 上一张
+        function prevSlide() {
+            currentIndex = (currentIndex - 1 + totalSlides) % totalSlides;
+            updateCarousel();
+        }
+
+        // 跳转到指定的轮播图
+        function gotoSlide(index) {
+            currentIndex = index;
+            updateCarousel();
+        }
+
+        // 仅在图片数量大于1时添加 'show-buttons' 类
+        if (totalSlides > 1) {
+            document.querySelector('#carousel').classList.add('show-buttons');// 自动切换
+            setInterval(nextSlide, 5000);  // 每5秒自动切换一次
+
+        }
+
+        // 初始加载时
+        updateCarousel();
+        // 等待 DOM 加载完成
+        window.addEventListener('DOMContentLoaded', (event) => {
+            const travelItems = document.querySelectorAll('.travel-item-wrapper');
+
+            // 仅对前 3 个进行动画处理
+            const topItems = Array.from(travelItems).slice(0, 3);
+
+            // 使用 GSAP 实现逐个显示的动画
+            gsap.from(topItems, {
+                duration: 0.6,
+                opacity: 0,  // 从透明到不透明
+                y: 30,  // 从下方滑入
+                stagger: 0.3,  // 每个项目的延迟 0.3 秒
+                ease: 'power3.out',  // 缓动效果
+                onStart: () => {
+                    topItems.forEach(item => item.classList.add('show'));  // 添加类名以显示
+                }
+            });
+        });
+
+    </script>
+
+{% endblock %}

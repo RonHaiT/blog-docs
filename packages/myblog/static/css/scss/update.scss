@@ -1,0 +1,35 @@
+.update-content {
+  width: 100%;
+  min-height: 700px;
+  box-sizing: border-box;
+}
+
+.update-box {
+  background-color: #fff;
+  padding: 20px;
+  box-sizing: border-box;
+  margin-bottom: 20px;
+}
+
+.update-title {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+.update-year {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+// 移动端（小于等于 800px）
+@media (max-width: 800px) {
+  .update-content {
+    width: 100%;
+    min-height: 300px;
+    box-sizing: border-box;
+  }
+}

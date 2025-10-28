@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}博文详情{% endblock %}
+{% block content %}
+    <div class="post-context">
+        <div class="post-detail">
+            <div class="article-detail-title">
+                {{ post_obj.title }}
+            </div>
+            <div class="article-detail-info">
+                     <div class="article-info-item">
+                          <i class='bx bx-user'></i><span class="des">作者:</span><span>{{ post_obj.author.name }}</span>
+                     </div>
+                <div class="article-info-item article-info-date">
+                        <i class='bx bx-calendar'></i><span
+                        class="des">发表于:</span><span>{{ post_obj.created|date:"Y-m-d" }}</span>
+                     </div>
+                <div class="article-info-item">
+                       <i class='bx bx-book-reader'></i><span
+                        class="des">阅读次数:</span><span>{{ post_obj.reading }}</span>
+                     </div>
+                <div class="article-info-item">
+                       <i class='bx bx-book-content'></i><span class="des">字数:</span><span>{{ post_obj.word_count }}</span>
+                     </div>
+                <div class="article-info-item">
+                       <i class='bx bx-time' ></i><span class="des">阅读时间:</span><span>{{ post_obj.reading_time }}</span>
+                     </div>
+            </div>
+            {{ html_content|safe }}
+        </div>
+    </div>
+{% endblock %}

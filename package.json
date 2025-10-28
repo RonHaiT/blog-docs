@@ -1,0 +1,15 @@
+{
+  "name": "thl-docs-monorepo",
+  "private": true,
+  "version": "1.0.0",
+  "packageManager": "pnpm@9",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "build": "pnpm -r run build",
+    "dev": "pnpm -r --parallel run dev",
+    "lint": "pnpm -r run lint",
+    "clean": "pnpm -r run clean || true"
+  }
+}

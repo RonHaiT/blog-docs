@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+    <div class="post-context">
+        <div class="post-category">
+            <div class="category-container">
+                <div class="timeline">
+                    <h1 class="category-title">{{ tag }} 标签</h1>
+                    {% for year, articles in articles_by_year.items %}
+                        <div class="year-section">
+                            <h2 class="year-title">{{ year }}</h2>
+                            <ul class="article-list">
+                                {% for article in articles %}
+                                    <li class="article-item">
+                                        <div class="article-date">
+                                            <span class="month">{{ article.created|date:"m-d" }}</span>
+                                        </div>
+                                        <a href="{% url 'post_detail' article.id %}"
+                                           class="article-link">{{ article.title }}</a>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
